@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Открыть или закрыть меню">
+            <span></span><span></span><span></span>
+        </label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html#about">Главная</a>
+            <a href="index.html#projects">Проекты</a>
+            <a href="about.html" class="accent">О нас</a>
+            <a href="index.html#contact">Контакты</a>
+        </nav>
+        <button class="theme-toggle" type="button" id="theme-toggle" disabled title="Реализуем на лекции №9" aria-label="Переключить тему">☾</button>
+        <a class="header-cta" href="index.html#contact">Обсудить проект <span>↗</span></a>
+    </div>
+</header>
+
+<main>
+    <section class="hero container">
+        <div class="hero-copy">
+            <div class="eyebrow"><span></span> О нас</div>
+            <h1 id="studentname">Имя</h1>
+            <p class="hero-kicker" id="student-role">Профессия</p>
+            <p class="hero-description" id="student-desc">Описание</p>
+            
+            <div class="pill-row">
+                <span id="student-age">Возраст: </span>
+                <span id="student-city">Город: </span>
+                <span id="projectsCount">Лабораторная: </span>
+            </div>
+        </div> 
+        <div class="hero-visual">
+            <img src="https://i.pinimg.com/736x/86/8e/94/868e9497e06ff9369aaec52c89109457.jpg" alt="Студент">
+        </div>
+    </section>
+    <section class="section section-soft" id="statistics">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">Статистика и данные</p>
+                    <h2>Мои успехи <em>в цифрах.</em></h2>
+                </div>
+            </div>
+            
+            <div class="cards">
+                <article class="service-card">
+                    <h3>Статистика</h3>
+                    <p id="stat-finished"></p>
+                    <p id="stat-new"></p>
+                    <p id="stat-total"></p>
+                    <p id="stat-months"></p>
+                </article>
+
+                <article class="service-card">
+                    <h3>Вычисления</h3>
+                    <p id="stat-math"></p>
+                    <p id="stat-assign"></p>
+                    <p id="stat-convert"></p>
+                </article>
+
+                <article class="service-card">
+                    <h3>Профиль (Задание 3)</h3>
+                    <p id="original-text">Текст до изменения</p>
+                    <p id="concat-sentence"></p>
+                    <p id="template-sentence" class="highlight"></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+    
+    <section class="section" id="lab7-blocks">
+        <div class="container">
+            
+            <div class="cards" style="margin-bottom: 2rem;">
+                
+                
+                <article class="service-card spec-card-blue">
+                    <h3>📊 Статус разработчика</h3>
+                    <p>Количество проектов: <strong id="res-projects-val">---</strong></p>
+                    <p>Опыт (месяцев): <strong id="res-exp-val">---</strong></p>
+                    <p>Ваш возраст: <strong id="res-age-val">---</strong></p>
+                    
+                    <div class="status-badge-blue">
+                        <small>Ваш уровень:</small>
+                        <div id="res-level">---</div>
+                    </div>
+                    
+                    <p id="res-junior" class="badge-success-inline">---</p>
+                </article>
+
+                
+                <article class="service-card spec-card-green">
+                    <h3>👤 Доступ и стоимость</h3>
+                    <p>Ваш статус: <strong id="res-status-val">---</strong></p>
+                    <p>Вы зарегистрированы: <strong id="res-reg-val">---</strong></p>
+                    <p>Ваш возраст: <strong id="res-age-val2">---</strong></p>
+                    <p>Базовая стоимость: <strong id="res-base-val">---</strong></p>
+                    
+                    <div id="res-access">---</div>
+                    
+                    <div class="status-badge-green">
+                        <p id="res-discount">Скидка: ---</p>
+                        <p id="res-final-price">---</p>
+                    </div>
+                </article>
+
+                
+                <article class="service-card spec-card-purple">
+                    <h3>📁 Категория проекта</h3>
+                    
+                    <div class="status-badge-purple">
+                        <small>Текущая категория:</small>
+                        <h4 id="res-cat-name">---</h4>
+                        <p id="res-cat-desc">---</p>
+                        <small id="res-cat-example">Пример: ---</small>
+                    </div>
+                </article>
+
+            </div>
+
+            
+            <div class="developer-card spec-final-card">
+                <h3>⭐ Итоговая карточка разработчика</h3>
+                
+                <div class="card-content-layout">
+                    <div class="card-avatar-box">
+                        <img src="https://i.pinimg.com/736x/a4/b4/7f/a4b47fa0ab4cb33a6f85b7dddc76577f.jpg" alt="Разработчик">
+                    </div>
+                    
+                    <div class="card-details-list">
+                        <div class="detail-item"><span>👤 Имя:</span> <strong>Бегимай</strong></div>
+                        <div class="detail-item"><span>📅 Возраст:</span> <span id="card-age">---</span></div>
+                        <div class="detail-item"><span>📊 Количество проектов:</span> <strong id="card-projects">---</strong></div>
+                        <div class="detail-item"><span>⏳ Опыт:</span> <span id="card-experience">---</span></div>
+                        <div class="detail-item"><span>⏱️ Уровень:</span> <strong id="card-level-val">---</strong></div>
+                        <div class="detail-item"><span>⭐ Статус Junior:</span> <strong id="card-junior">---</strong></div>
+                        <div class="detail-item"><span>📁 Категория проекта:</span> <strong id="card-category">---</strong></div>
+                        <div class="detail-item"><span>ℹ️ Описание:</span> <span id="card-desc">---</span></div>
+                        <div class="detail-item"><span>💡 Пример проекта:</span> <span id="card-example">---</span></div>
+                        <div class="detail-item"><span>✅ Доступ к проектам:</span> <strong id="card-access">---</strong></div>
+                        <div class="detail-item"><span>💵 Базовая стоимость:</span> <span id="card-base-price">---</span></div>
+                        <div class="detail-item"><span>🏷️ Скидка:</span> <span id="card-discount">---</span></div>
+                        <div class="detail-item"><span>💰 Итоговая стоимость:</span> <strong id="card-final-price">---</strong></div>
+                        <div class="detail-item"><span>🚀 Статус проекта:</span> <strong id="card-project-status">---</strong></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="brand" href="index.html#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <span>Учебный проект · Growing Landing</span>
+        <a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+
+</body>
+</html>

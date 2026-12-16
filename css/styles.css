@@ -1,3 +1,112 @@
+/*Стили полей, ошибок и успеха в*/
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-select {
+  border: 1px solid #57546e;
+  border-radius: 0.7rem;
+  padding: 1rem;
+  background: #302e49;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.form-select:focus-visible {
+  outline: 2px solid #b6a3ff;
+  outline-offset: 2px;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.char-counter {
+  color: #b9b7ce;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Состояния валидации */
+.contact-form input.invalid,
+.contact-form select.invalid,
+.contact-form textarea.invalid {
+  border-color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.12);
+}
+
+.contact-form input.valid,
+.contact-form select.valid,
+.contact-form textarea.valid {
+  border-color: #4ade80;
+}
+
+.field-error {
+  display: block;
+  min-height: 1rem;
+  color: #ff9e9e;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.form-feedback {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+.form-feedback.error {
+  background: rgba(255, 107, 107, 0.16);
+  border: 1px solid #ff6b6b;
+  color: #ffd0d0;
+}
+
+.form-feedback.success {
+  background: rgba(74, 222, 128, 0.16);
+  border: 1px solid #4ade80;
+  color: #bbf7d0;
+} 
+
+
+
+
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+
+
+
 
 :root {
   --gl-bg: #f7f5ff;
@@ -111,7 +220,7 @@ body.dark {
   color: var(--gl-accent);
 }
 
-/* Заметное выделение активной категории */
+
 .category.active {
   background-color: var(--gl-accent);
   border-color: var(--gl-accent);
@@ -127,7 +236,7 @@ body.dark {
   color: #ffffff;
 }
 
-/* Селекты и счётчик */
+
 .portfolio-filters {
   display: flex;
   flex-wrap: wrap;
@@ -2043,4 +2152,281 @@ button {
     object-fit: cover;
     border: 4px solid var(--accent);
     box-shadow: none; 
+}
+
+/* Точечные правки только там, где ломается отображение */
+.contact-form select {
+  width: 100%;
+  border: 1px solid #57546e;
+  border-radius: .7rem;
+  padding: 1rem;
+  background: #302e49;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.contact-form select:focus-visible {
+  outline: 2px solid #b6a3ff;
+  outline-offset: 2px;
+}
+
+.portfolio-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-controls input[type="search"] {
+  flex: 1 1 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink, #202235);
+}
+
+#clear-search {
+  padding: 10px 18px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: var(--soft, #f8f8fc);
+  color: var(--ink, #202235);
+  font-weight: 600;
+}
+
+.project-item-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.project-tech-tag {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(116, 85, 232, 0.12);
+  color: var(--accent, #7455e8);
+}
+
+.project-item-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted, #737588);
+}
+
+/* Восстановление сетки и элементов формы контактов по разметке index.html */
+.contact-section .contact-inner {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-section .contact-label {
+  color: var(--accent, #7455e8);
+  font-size: .77rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin: 0 0 1rem;
+}
+
+.contact-section .contact-title span {
+  color: var(--accent, #7455e8);
+}
+
+.contact-form select,
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #57546e;
+  border-radius: .7rem;
+  padding: 1rem;
+  background: #302e49;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.contact-form select:focus-visible {
+  outline: 2px solid #b6a3ff;
+  outline-offset: 2px;
+}
+
+.message-counter {
+  color: #b9b7ce;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.contact-submit {
+  margin-top: .7rem;
+  width: 100%;
+  border-radius: .72rem;
+  padding: 1rem 1.4rem;
+  font-weight: 800;
+  font-size: .9rem;
+  border: 1px solid transparent;
+  background: var(--accent, #7455e8);
+  color: #ffffff;
+}
+
+.contact-submit:hover {
+  background: var(--accent-dark, #5b3ad7);
+}
+
+@media (max-width: 48rem) {
+  .contact-section .contact-inner {
+    width: min(100% - 2rem, 72rem);
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Точечный фикс блока поиска и картинок карточек */
+.portfolio-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.search-controls input[type="search"] {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink, #202235);
+}
+
+#clear-search {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: var(--soft, #f8f8fc);
+  color: var(--ink, #202235);
+  font-weight: 600;
+}
+
+.project-item-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: var(--soft, #f8f8fc);
+}
+
+/* Точечный фикс блока поиска и тонированной плашки вместо картинки */
+.portfolio-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.search-controls input[type="search"] {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink, #202235);
+}
+
+#clear-search {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--border, #e9e9f1);
+  border-radius: 10px;
+  background: var(--soft, #f8f8fc);
+  color: var(--ink, #202235);
+  font-weight: 600;
+}
+
+.project-item-preview {
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, rgba(116, 85, 232, 0.14), rgba(116, 85, 232, 0.04));
+  border: 1px solid var(--border, #e9e9f1);
+}
+
+/* Стили для выпадающих списков «Технология» и «Сортировка» */
+.portfolio-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.select-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink, #202235);
+}
+
+.select-control {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e9e9f1);
+  background-color: var(--soft, #f8f8fc);
+  color: var(--ink, #202235);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-control:hover,
+.select-control:focus-visible {
+  border-color: var(--accent, #7455e8);
+}
+
+.select-control:focus-visible {
+  outline: 2px solid #b6a3ff;
+  outline-offset: 2px;
 }

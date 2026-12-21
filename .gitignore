@@ -5,3 +5,10 @@ node_modules/
 .idea/
 dist/
 build/
+.vs/
+**/Debug/
+**/x64/
+*.ipch
+*.pdb
+*.ilk
+*.tlog

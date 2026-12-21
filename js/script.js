@@ -51,11 +51,9 @@ console.log("contacts" in developer);
 console.log("email" in developer.contacts);
 
 developer.middleName = undefined;
-developer.contacts.telegram = null;
-
 console.log("middleName" in developer);
 console.log("telegram" in developer.contacts);
-console.log(developer.middleName === developer.contacts.telegram);
+console.log(developer.middleName === null);
 
 developer.tempNote = "Временные данные";
 delete developer.tempNote;
@@ -106,7 +104,7 @@ const description = "Учусь делать сайт";
 const age = developer.age;
 const city = developer.contacts.city;
 let profession = "Студент 1-курса";
-let labNumber = 11;
+let labNumber = 14;
 
 if (document.querySelector("#studentname")) document.querySelector("#studentname").textContent = studentName;
 if (document.querySelector("#student-role")) document.querySelector("#student-role").textContent = profession;
@@ -234,12 +232,8 @@ console.log("Последний навык:", developer.skills[developer.skills.
 
 const skillsCountElem = document.querySelector("#skills-count");
 const statSkillsElem = document.querySelector("#stat-skills");
-if (skillsCountElem) {
-    skillsCountElem.textContent = developer.skills.length;
-}
-if (statSkillsElem) {
-    statSkillsElem.textContent = developer.skills.length;
-}
+if (skillsCountElem) skillsCountElem.textContent = developer.skills.length;
+if (statSkillsElem) statSkillsElem.textContent = developer.skills.length;
 
 const newSkillsLength = developer.skills.push("React");
 console.log("Новая длина после push():", newSkillsLength);
@@ -247,12 +241,8 @@ console.log("Добавленный элемент:", developer.skills[developer
 
 const removedSkill = developer.skills.pop();
 console.log("Удалённый элемент через pop():", removedSkill);
-if (skillsCountElem) {
-    skillsCountElem.textContent = developer.skills.length;
-}
-if (statSkillsElem) {
-    statSkillsElem.textContent = developer.skills.length;
-}
+if (skillsCountElem) skillsCountElem.textContent = developer.skills.length;
+if (statSkillsElem) statSkillsElem.textContent = developer.skills.length;
 
 console.log("--- Перебор циклом for ---");
 for (let i = 0; i < developer.skills.length; i++) {
@@ -372,12 +362,8 @@ function renderSkills(skills) {
         container.appendChild(createSkillTag(skills[i]));
     }
 
-    if (skillsCountElem) {
-        skillsCountElem.textContent = skills.length;
-    }
-    if (statSkillsElem) {
-        statSkillsElem.textContent = skills.length;
-    }
+    if (skillsCountElem) skillsCountElem.textContent = skills.length;
+    if (statSkillsElem) statSkillsElem.textContent = skills.length;
 }
 
 function createServiceCard(service, index) {
@@ -431,30 +417,27 @@ renderSkills(developer.skills);
 renderServices(developer.services);
 
 // 11
+// 14 лаба — Задание 03 (Сохранение темы в localStorage)
 const themeBtn = document.querySelector(".theme-toggle");
-console.log("Кнопка темы:", themeBtn);
 
-if (themeBtn) {
-    themeBtn.disabled = false;
-}
-
-function updateThemeButton() {
+function Newtheme(dark) {
     if (!themeBtn) return;
-    const isDark = document.body.classList.contains("dark");
-    themeBtn.textContent = isDark ? "☀️" : "🌙";
-    themeBtn.setAttribute("aria-pressed", String(isDark));
+    document.body.classList.toggle("dark", dark);
+    themeBtn.textContent = dark ? "☀" : "☾";
+    themeBtn.setAttribute("aria-pressed", String(dark));
     themeBtn.setAttribute(
         "aria-label",
-        isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+        dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
     );
 }
-
 if (themeBtn) {
-    updateThemeButton();
-    themeBtn.addEventListener("click", (event) => {
-        console.log(event.type, event.target);
-        document.body.classList.toggle("dark");
-        updateThemeButton();
+    themeBtn.disabled = false;
+    Newtheme(localStorage.getItem("theme") === "dark");
+
+    themeBtn.addEventListener("click", () => {
+        const dark = !document.body.classList.contains("dark");
+        Newtheme(dark);
+        localStorage.setItem("theme", dark ? "dark" : "light");
     });
 }
 
@@ -466,9 +449,7 @@ for (const button of faqQuestions) {
     button.setAttribute("aria-expanded", "false");
 
     const initialIcon = button.querySelector("span");
-    if (initialIcon) {
-        initialIcon.textContent = "+";
-    }
+    if (initialIcon) initialIcon.textContent = "+";
 
     button.addEventListener("click", () => {
         const currentItem = button.closest(".faq-item");
@@ -478,23 +459,17 @@ for (const button of faqQuestions) {
 
         for (const otherBtn of faqQuestions) {
             const otherItem = otherBtn.closest(".faq-item");
-            if (otherItem) {
-                otherItem.classList.remove("active");
-            }
+            if (otherItem) otherItem.classList.remove("active");
             otherBtn.setAttribute("aria-expanded", "false");
             const otherIcon = otherBtn.querySelector("span");
-            if (otherIcon) {
-                otherIcon.textContent = "+";
-            }
+            if (otherIcon) otherIcon.textContent = "+";
         }
 
         if (!isAlreadyOpen) {
             currentItem.classList.add("active");
             button.setAttribute("aria-expanded", "true");
             const icon = button.querySelector("span");
-            if (icon) {
-                icon.textContent = "−";
-            }
+            if (icon) icon.textContent = "−";
         }
     });
 }
@@ -567,6 +542,26 @@ if (nextReviewBtn) {
 }
 
 renderSlide();
+
+// 14 лаба — Задание 09 и Задание 10 (Автоматический слайдер отзывов и пауза при наведении)
+const reviewsSlider = document.querySelector("#review-card") || document.querySelector(".reviews-slider");
+let sliderIntervalId = null;
+
+function startSlider() {
+    if (sliderIntervalId !== null) return;
+    sliderIntervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(sliderIntervalId);
+    sliderIntervalId = null;
+}
+
+if (reviewsSlider) {
+    reviewsSlider.addEventListener("mouseenter", stopSlider);
+    reviewsSlider.addEventListener("mouseleave", startSlider);
+}
+startSlider();
 
 // 12
 const portfolioProjects = [
@@ -692,6 +687,15 @@ const portfolioProjects = [
     }
 ];
 
+// 14 лаба — Задание 01 (Работа с JSON)
+const jsonProjects = JSON.stringify(portfolioProjects);
+const restoredProjects = JSON.parse(jsonProjects);
+
+console.log("Тип jsonProjects:", typeof jsonProjects);
+console.log("Исходное количество проектов:", portfolioProjects.length);
+console.log("Восстановленное количество проектов:", restoredProjects.length);
+console.log("Является ли restoredProjects массивом:", Array.isArray(restoredProjects));
+
 const titlesList = portfolioProjects.map((project) => project.title);
 console.log("ЛР12 — Названия проектов:", titlesList);
 
@@ -705,13 +709,76 @@ const hasKotlin = portfolioProjects.some((project) => project.technologies.inclu
 console.log("ЛР12 — Есть проект с React:", hasReact);
 console.log("ЛР12 — Есть проект с Kotlin:", hasKotlin);
 
+// 14 лаба — Задание 07 (Избранные проекты — храним только ID)
+let favorites = [];
+try {
+    const parsedFavorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+    if (Array.isArray(parsedFavorites)) {
+        favorites = parsedFavorites;
+    }
+} catch {
+    favorites = [];
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter((item) => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    updateProjects();
+}
+
+// 14 лаба — Задание 08 (Фильтрация избранного)
+let onlyFavorites = false;
+const favFilterBtn = document.querySelector("#favorites-filter-btn");
+const favCountEl = document.querySelector("#favorites-count");
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter((p) => favorites.includes(p.id))
+        : items;
+}
+
+function updateFavoritesCounter() {
+    if (favCountEl) {
+        favCountEl.textContent = String(favorites.length);
+    }
+    if (favFilterBtn) {
+        favFilterBtn.classList.toggle("is-active", onlyFavorites);
+        favFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
+    }
+}
+
+if (favFilterBtn) {
+    favFilterBtn.addEventListener("click", () => {
+        onlyFavorites = !onlyFavorites;
+        currentLimit = 4;
+        updateProjects();
+    });
+}
+
 function createProjectCard(project) {
     const card = document.createElement("article");
     card.classList.add("project-item-card");
 
-    const previewTone = document.createElement("div");
-    previewTone.classList.add("project-item-preview");
-    previewTone.setAttribute("aria-hidden", "true");
+    const isFav = favorites.includes(project.id);
+
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-btn");
+    if (isFav) heart.classList.add("is-favorite");
+    heart.textContent = isFav ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFav));
+    heart.setAttribute("aria-label", "Избранное");
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+
+    const img = document.createElement("img");
+    img.src = project.image || "images/growing-landing.jpg";
+    img.alt = project.title;
+    img.classList.add("project-item-image");
+    img.loading = "lazy";
 
     const title = document.createElement("h3");
     title.classList.add("project-item-title");
@@ -743,11 +810,12 @@ function createProjectCard(project) {
     meta.appendChild(ratingEl);
     meta.appendChild(yearEl);
 
-    card.appendChild(previewTone);
+    card.appendChild(img);
     card.appendChild(title);
     card.appendChild(desc);
     card.appendChild(techsWrap);
     card.appendChild(meta);
+    card.appendChild(heart);
 
     return card;
 }
@@ -841,11 +909,13 @@ function updateProjects() {
     let processed = searchProjects(portfolioProjects, lab13Query);
     processed = filterProjects(processed, currentCategory);
     processed = filterByTechnology(processed, currentTechnology);
+    processed = filterFavorites(processed);
     processed = sortProjects(processed, currentSortBy);
 
     renderProjects(processed, currentLimit);
     updateCounter(processed.length);
     updateEmptyState(processed);
+    updateFavoritesCounter();
 }
 
 const labCategoryButtons = document.querySelectorAll(".category");
@@ -855,38 +925,101 @@ const labShowMoreBtn = document.getElementById("show-more");
 const lab13SearchInput = document.querySelector("#project-search");
 const Searchbtn = document.querySelector("#clear-search");
 
+// 14 лаба — Задание 04 (Сохранение и восстановление фильтров)
+let category = "all";
+let technology = "all";
+let sortBy = "default";
+const allowedCategories = ["all", "landing", "shop", "app"];
+const allowedTechnologies = ["all", "HTML", "CSS", "JavaScript", "React"];
+const allowedSortBy = ["default", "name-asc", "name-desc", "rating-desc", "year-desc"];
+
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({
+        category,
+        technology,
+        sortBy
+    }));
+}
+
+function restoreFilters() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("filters") ?? "{}");
+        if (allowedCategories.includes(saved.category)) category = saved.category;
+        if (allowedTechnologies.includes(saved.technology)) technology = saved.technology;
+        if (allowedSortBy.includes(saved.sortBy)) sortBy = saved.sortBy;
+    } catch {
+        // Если JSON повреждён — используем значения по умолчанию
+    }
+
+    currentCategory = category;
+    currentTechnology = technology;
+    currentSortBy = sortBy;
+}
+
+function syncFilterUI() {
+    labCategoryButtons.forEach((btn) => {
+        const isActive = btn.dataset.category === category;
+        btn.classList.toggle("is-selected", isActive);
+    });
+
+    if (labTechSelect) labTechSelect.value = technology;
+    if (labSortSelect) labSortSelect.value = sortBy;
+}
+
 labCategoryButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-        labCategoryButtons.forEach((item) => item.classList.remove("is-selected"));
-        btn.classList.add("is-selected");
-
-        currentCategory = btn.dataset.category;
+        category = btn.dataset.category;
+        currentCategory = category;
         currentLimit = 4;
+
+        syncFilterUI();
+        saveFilters();
         updateProjects();
     });
 });
 
 if (labTechSelect) {
     labTechSelect.addEventListener("change", () => {
-        currentTechnology = labTechSelect.value;
+        technology = labTechSelect.value;
+        currentTechnology = technology;
         currentLimit = 4;
+
+        saveFilters();
         updateProjects();
     });
 }
 
 if (labSortSelect) {
     labSortSelect.addEventListener("change", () => {
-        currentSortBy = labSortSelect.value;
+        sortBy = labSortSelect.value;
+        currentSortBy = sortBy;
         currentLimit = 4;
+
+        saveFilters();
         updateProjects();
     });
 }
+
+// 14 лаба — Задание 11 (Debounce для поиска, 300 мс)
+function debounce(fn, delay = 300) {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
 
 if (lab13SearchInput) {
     lab13SearchInput.addEventListener("input", () => {
         lab13Query = lab13SearchInput.value;
         currentLimit = 4;
-        updateProjects();
+        if (lab13Query.trim() === "") {
+            updateProjects();
+        } else {
+            delayedUpdate();
+        }
     });
 }
 
@@ -906,6 +1039,8 @@ if (labShowMoreBtn) {
     labShowMoreBtn.addEventListener("click", showMore);
 }
 
+restoreFilters();
+syncFilterUI();
 updateProjects();
 
 const visitorInput = document.querySelector("#visitor-name");
@@ -944,7 +1079,6 @@ const lab13MessageError = document.querySelector("#message-error");
 const lab13AgreementError = document.querySelector("#agreement-error");
 
 const lab13MessageCount = document.querySelector("#message-count");
-const lab13FormStatus = document.querySelector("#form-status");
 
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1009,6 +1143,18 @@ function validAgree() {
     if (!lab13AgreementInput) return false;
     const valid = lab13AgreementInput.checked;
     return showResult(lab13AgreementInput, lab13AgreementError, valid ? "" : "Необходимо согласие.");
+}
+
+function clearValidation() {
+    [Nameinput, lab13EmailInput, lab13PhoneInput, lab13ServiceSelect, lab13MessageInput, lab13AgreementInput].forEach((el) => {
+        if (el) {
+            el.classList.remove("valid", "invalid");
+            el.removeAttribute("aria-invalid");
+        }
+    });
+    [lab13NameError, lab13EmailError, lab13PhoneError, lab13ServiceError, lab13MessageError, lab13AgreementError].forEach((err) => {
+        if (err) err.textContent = "";
+    });
 }
 
 function eleven(digits) {
@@ -1080,6 +1226,16 @@ if (lab13AgreementInput) {
     lab13AgreementInput.addEventListener("change", validAgree);
 }
 
+// 14 лаба — Задание 05 (Сохранение черновика сообщения)
+if (lab13MessageInput) {
+    lab13MessageInput.value = localStorage.getItem("draft") ?? "";
+    updateLab13Counter();
+
+    lab13MessageInput.addEventListener("input", () => {
+        localStorage.setItem("draft", lab13MessageInput.value);
+    });
+}
+
 const serviceSOM = ["landing", "layout", "interactive", "webapp"];
 document.querySelectorAll("#services-list .service-card").forEach((card, index) => {
     const btn = document.createElement("button");
@@ -1094,110 +1250,102 @@ document.querySelectorAll("#services-list .service-card").forEach((card, index) 
             const optText = lab13ServiceSelect.options[lab13ServiceSelect.selectedIndex]?.text || "";
             if (lab13MessageInput) {
                 lab13MessageInput.value = `Здравствуйте! Хочу заказать: ${optText}.`;
+                localStorage.setItem("draft", lab13MessageInput.value);
                 updateLab13Counter();
             }
             validateService();
         }
-        if (FormP) {
-            FormP.scrollIntoView({ behavior: "smooth" });
-        }
-        if (Nameinput) {
-            Nameinput.focus({ preventScroll: true });
-        }
+        if (FormP) FormP.scrollIntoView({ behavior: "smooth" });
+        if (Nameinput) Nameinput.focus({ preventScroll: true });
     });
 
     card.appendChild(btn);
 });
 
+// 14 лаба — Задание 12 (Создание Promise)
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки"));
+        }, 2000);
+    });
+}
+
+// Проверка then / catch / finally (раскомментируйте при защите):
+// sendForm(true).then(console.log).catch((err) => console.log(err.message)).finally(() => console.log("Завершено"));
+// sendForm(false).then(console.log).catch((err) => console.log(err.message)).finally(() => console.log("Завершено"));
+
+// 14 лаба — Задание 14 (Состояния интерфейса: Loading, Success, Error)
+const statusEl = document.querySelector("#form-status");
+const spinnerEl = statusEl ? statusEl.querySelector(".spinner") : null;
+const statusTextEl = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn") || document.querySelector(".contact-submit");
+
+function setState(type, message = "") {
+    if (!statusEl) return;
+    statusEl.classList.remove("loading", "success", "error");
+    statusEl.classList.add(type);
+    statusEl.hidden = false;
+    if (spinnerEl) spinnerEl.hidden = type !== "loading";
+    if (statusTextEl) {
+        statusTextEl.textContent = message;
+    } else {
+        statusEl.textContent = message;
+    }
+    if (sendBtn) sendBtn.disabled = type === "loading";
+}
+
+// 14 лаба — Задание 13 (Асинхронная обработка формы: async/await, try/catch/finally)
+let sending = false;
+
 if (FormP) {
-    FormP.addEventListener("submit", (event) => {
+    FormP.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (sending) return;
 
-        const one = validateName();
-        const two = validateEmail();
-        const three = validatePhone();
-        const four = validateService();
-        const five = validateMessage();
-        const six = validAgree();
-
-        if (!(one && two && three && four && five && six)) {
-            if (lab13FormStatus) {
-                lab13FormStatus.textContent = "Исправьте ошибки в форме.";
-            }
+        const checks = [
+            validateName(),
+            validateEmail(),
+            validatePhone(),
+            validateService(),
+            validateMessage(),
+            validAgree()
+        ];
+        if (!checks.every(Boolean)) {
+            setState("error", "Исправьте ошибки в форме.");
             return;
         }
 
         const data = Object.fromEntries(new FormData(FormP));
-        data.phone = data.phone.replace(/[\s()-]/g, "");
+        data.phone = String(data.phone || "").replace(/[\s()-]/g, "");
         console.log("Данные формы:", data);
 
-        if (lab13FormStatus) {
-            lab13FormStatus.textContent = "Заявка успешно отправлена!";
-        }
+        sending = true;
+        setState("loading", "Отправляем...");
 
-        FormP.reset();
-        [Nameinput, lab13EmailInput, lab13PhoneInput, lab13ServiceSelect, lab13MessageInput, lab13AgreementInput].forEach((el) => {
-            if (el) {
-                el.classList.remove("valid", "invalid");
-                el.removeAttribute("aria-invalid");
-            }
-        });
-        [lab13NameError, lab13EmailError, lab13PhoneError, lab13ServiceError, lab13MessageError, lab13AgreementError].forEach((err) => {
-            if (err) err.textContent = "";
-        });
-        updateLab13Counter();
+        try {
+            const result = await sendForm(Math.random() > 0.3);
+            FormP.reset();
+            clearValidation();
+            updateLab13Counter();
+            localStorage.removeItem("draft");
+            setState("success", result);
+        } catch (err) {
+            setState("error", err.message);
+        } finally {
+            sending = false;
+            if (sendBtn) sendBtn.disabled = false;
+        }
     });
 }
 
-function createProjectCard(project) {
-    const card = document.createElement("article");
-    card.classList.add("project-item-card");
+// 14 лаба — Задание 06 (SessionStorage — счётчик загрузок вкладки)
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+console.log("Загрузок в текущей вкладке (sessionStorage):", visits);
 
-
-    const img = document.createElement("img");
-    img.src = project.image || "images/growing-landing.jpg"; 
-    img.alt = project.title;
-    img.classList.add("project-item-image");
-    
-
-    img.loading = "lazy";
-
-    const title = document.createElement("h3");
-    title.classList.add("project-item-title");
-    title.textContent = project.title;
-
-    const desc = document.createElement("p");
-    desc.classList.add("project-item-desc");
-    desc.textContent = project.description;
-
-    const techsWrap = document.createElement("div");
-    techsWrap.classList.add("project-item-techs");
-
-    project.technologies.forEach((tech) => {
-        const badge = document.createElement("span");
-        badge.classList.add("project-tech-tag");
-        badge.textContent = tech;
-        techsWrap.appendChild(badge);
-    });
-
-    const meta = document.createElement("div");
-    meta.classList.add("project-item-meta");
-
-    const ratingEl = document.createElement("span");
-    ratingEl.textContent = `Рейтинг: ${project.rating}/5`;
-
-    const yearEl = document.createElement("span");
-    yearEl.textContent = `Год: ${project.year}`;
-
-    meta.appendChild(ratingEl);
-    meta.appendChild(yearEl);
-
-
-    card.appendChild(img);
-    card.appendChild(title);
-    card.appendChild(desc);
-    card.appendChild(techsWrap);
-    card.appendChild(meta);
-
-    return card;
+const sessionVisitsEl = document.querySelector("#session-visits");
+if (sessionVisitsEl) {
+    sessionVisitsEl.textContent = `Загрузок в этой вкладке: ${visits}`;
 }

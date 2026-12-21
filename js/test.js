@@ -1,0 +1,12 @@
+console.log("Текущий origin:", window.location.origin);
+console.log("Отсутствующий ключ ('missingKey'):", localStorage.getItem("missingKey")); 
+localStorage.setItem("testTitle", "Growing Landing Test");
+localStorage.setItem("testCount", "3");
+console.log("После setItem — length:", localStorage.length); 
+console.log("getItem('testTitle'):", localStorage.getItem("testTitle")); 
+console.log("key(0):", localStorage.key(0));
+console.log("key(1):", localStorage.key(1));
+console.log("key(5) (вне диапазона):", localStorage.key(5)); 
+localStorage.removeItem("testCount");
+console.log("После removeItem('testCount') — length:", localStorage.length); 
+console.log("getItem('testCount'):", localStorage.getItem("testCount")); 

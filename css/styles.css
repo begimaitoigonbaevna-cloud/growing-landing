@@ -2439,3 +2439,32 @@ button {
     margin-bottom: 12px;
     display: block;
 }
+
+
+
+
+/* 14 лаба — Задание 14 (без [hidden] и !important) */
+.form-status.is-hidden,
+.spinner.is-hidden {
+    display: none;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading { color: #6d28d9; }
+.success { color: #15803d; }
+.error { color: #b91c1c; }

@@ -126,6 +126,7 @@
                 <button type="button" class="category" data-category="landing">Лендинги</button>
                 <button type="button" class="category" data-category="shop">Магазины</button>
                 <button type="button" class="category" data-category="app">Приложения</button>
+                <button type="button" id="favorites-filter-btn" aria-pressed="false"> Избранное (<span id="favorites-count">0</span>)</button>
             </div>
 
             <div class="portfolio-selects">
@@ -182,7 +183,7 @@
                 <div class="stat-card"><strong id="stat-skills">—</strong><span>Навыков</span></div>
             </div>
 
-            <a href="Static.html" class="btn">Подробнее</a>
+            <a href="test.html" class="btn">Подробнее</a>
         </div>
     </section>
 
@@ -315,11 +316,22 @@
                     <small class="field-error" id="agreement-error" aria-live="polite"></small>
                 </div>
 
-                <button type="submit" class="contact-submit">Отправить</button>
-                <div id="form-status" class="form-status" aria-live="polite"></div>
+                <div id="form-status" class="form-status" role="status" hidden>
+                  <span class="spinner" hidden></span>
+                  <span id="status-text"></span>
+                </div>
+                <button id="send-btn" type="submit" class="contact-submit">Отправить</button>
+            
             </form>
         </div>
     </section>
 </main>
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <span>Учебный проект · Growing Landing</span>
+        <span id="session-visits">Загрузок в этой вкладке: 0</span>
+    </div>
+</footer>
 </body>
 </html>

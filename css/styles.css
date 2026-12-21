@@ -1,4 +1,4 @@
-/*Стили полей, ошибок и успеха в*/
+@import url('[https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap)');
 .form-group {
   display: flex;
   flex-direction: column;
@@ -2440,31 +2440,66 @@ button {
     display: block;
 }
 
-
-
-
-/* 14 лаба — Задание 14 (без [hidden] и !important) */
-.form-status.is-hidden,
-.spinner.is-hidden {
-    display: none;
+.project-item-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--gl-shadow);
 }
 
-.spinner {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 3px solid #c7d2fe;
-    border-top-color: #7c3aed;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    vertical-align: middle;
-    margin-right: 8px;
+.favorite-btn {
+  align-self: flex-end;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
+.favorite-btn:hover {
+  transform: scale(1.06);
+  background: #ffe4e6;
+  border-color: #fda4af;
 }
 
-.loading { color: #6d28d9; }
-.success { color: #15803d; }
-.error { color: #b91c1c; }
+.favorite-btn.is-favorite {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+body.dark .project-item-card {
+  background-color: #1e1e2f;
+  color: #f1f1f1;
+  border-color: #2c2c44;
+}
+
+body.dark .select-field,
+body.dark .select-control {
+  color: #f4f2ff;
+}
+
+body.dark .select-control {
+  background-color: #25203d;
+  border-color: #322a50;
+}
+
+body.dark .favorite-btn {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #ff6b6b;
+}
+
+body.dark .favorite-btn.is-favorite {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}

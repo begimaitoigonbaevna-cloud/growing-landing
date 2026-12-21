@@ -417,9 +417,8 @@ renderSkills(developer.skills);
 renderServices(developer.services);
 
 // 11
-// 14 лаба — Задание 03 (Сохранение темы в localStorage)
+// 14 лаба — Задание 03
 const themeBtn = document.querySelector(".theme-toggle");
-
 function Newtheme(dark) {
     if (!themeBtn) return;
     document.body.classList.toggle("dark", dark);
@@ -543,7 +542,7 @@ if (nextReviewBtn) {
 
 renderSlide();
 
-// 14 лаба — Задание 09 и Задание 10 (Автоматический слайдер отзывов и пауза при наведении)
+// 14 лаба — Задание 9 и 10
 const reviewsSlider = document.querySelector("#review-card") || document.querySelector(".reviews-slider");
 let sliderIntervalId = null;
 
@@ -687,7 +686,7 @@ const portfolioProjects = [
     }
 ];
 
-// 14 лаба — Задание 01 (Работа с JSON)
+// 14 
 const jsonProjects = JSON.stringify(portfolioProjects);
 const restoredProjects = JSON.parse(jsonProjects);
 
@@ -709,7 +708,7 @@ const hasKotlin = portfolioProjects.some((project) => project.technologies.inclu
 console.log("ЛР12 — Есть проект с React:", hasReact);
 console.log("ЛР12 — Есть проект с Kotlin:", hasKotlin);
 
-// 14 лаба — Задание 07 (Избранные проекты — храним только ID)
+// 14 лаба — Задание 07 
 let favorites = [];
 try {
     const parsedFavorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
@@ -730,7 +729,7 @@ function toggleFavorite(id) {
     updateProjects();
 }
 
-// 14 лаба — Задание 08 (Фильтрация избранного)
+// 14 лаба — Задание 08 
 let onlyFavorites = false;
 const favFilterBtn = document.querySelector("#favorites-filter-btn");
 const favCountEl = document.querySelector("#favorites-count");
@@ -925,7 +924,7 @@ const labShowMoreBtn = document.getElementById("show-more");
 const lab13SearchInput = document.querySelector("#project-search");
 const Searchbtn = document.querySelector("#clear-search");
 
-// 14 лаба — Задание 04 (Сохранение и восстановление фильтров)
+// 14 лаба — Задание 04 
 let category = "all";
 let technology = "all";
 let sortBy = "default";
@@ -1340,7 +1339,7 @@ if (FormP) {
     });
 }
 
-// 14 лаба — Задание 06 (SessionStorage — счётчик загрузок вкладки)
+// 14 лаба — Задание 06 
 const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 console.log("Загрузок в текущей вкладке (sessionStorage):", visits);
@@ -1348,4 +1347,19 @@ console.log("Загрузок в текущей вкладке (sessionStorage):
 const sessionVisitsEl = document.querySelector("#session-visits");
 if (sessionVisitsEl) {
     sessionVisitsEl.textContent = `Загрузок в этой вкладке: ${visits}`;
+}
+
+
+// 14 лаба — Задание 14 (переключаем is-hidden вместо hidden)
+function setState(type, message = "") {
+    if (!statusEl) return;
+    statusEl.classList.remove("loading", "success", "error", "is-hidden");
+    statusEl.classList.add(type);
+    if (spinnerEl) spinnerEl.classList.toggle("is-hidden", type !== "loading");
+    if (statusTextEl) {
+        statusTextEl.textContent = message;
+    } else {
+        statusEl.textContent = message;
+    }
+    if (sendBtn) sendBtn.disabled = type === "loading";
 }

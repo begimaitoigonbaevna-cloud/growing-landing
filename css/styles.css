@@ -2558,3 +2558,8 @@ body.dark #favorites-filter-btn[aria-pressed="true"] {
   border-color: var(--gl-accent, #8b6eff);
   color: #ffffff;
 }
+
+
+[hidden] {
+  display: none !important;
+}

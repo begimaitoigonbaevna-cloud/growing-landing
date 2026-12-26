@@ -13,13 +13,16 @@ function applyTheme(btn, isDark) {
 
 export function initTheme() {
   const btn = document.querySelector("#theme-toggle");
+  if (!btn || btn.dataset.bound === "1") return;
+  btn.dataset.bound = "1";
+
   const saved = readStorage(localStorage, STORAGE_KEYS.theme, null);
   const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   let isDark = typeof saved === "boolean" ? saved : prefersDark;
 
   applyTheme(btn, isDark);
 
-  btn?.addEventListener("click", () => {
+  btn.addEventListener("click", () => {
     isDark = !isDark;
     writeStorage(localStorage, STORAGE_KEYS.theme, isDark);
     applyTheme(btn, isDark);

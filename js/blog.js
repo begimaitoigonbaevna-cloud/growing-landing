@@ -333,10 +333,7 @@ async function loadBlogData(els) {
   }
 }
 
-export async function initBlog() {
-  const els = getElements();
-  if (!els.section || !els.listEl) return;
-
+function bindBlogEvents(els) {
   if (els.searchInput && els.searchInput.dataset.bound !== "1") {
     els.searchInput.dataset.bound = "1";
     els.searchInput.addEventListener("input", () => {
@@ -358,7 +355,7 @@ export async function initBlog() {
   if (els.retryBtn && els.retryBtn.dataset.bound !== "1") {
     els.retryBtn.dataset.bound = "1";
     els.retryBtn.addEventListener("click", () => {
-      loadBlogData(els);
+      loadBlog();
     });
   }
 
@@ -369,6 +366,11 @@ export async function initBlog() {
       renderBlog(els);
     });
   }
+}
 
+export async function loadBlog() {
+  const els = getElements();
+  if (!els.section || !els.listEl) return;
+  bindBlogEvents(els);
   await loadBlogData(els);
 }

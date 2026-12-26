@@ -19,7 +19,7 @@ console.log(typeof developer.isAvailable);
 
 developer.contacts = {
     email: "asemaabdiamanpova8@gmail.com",
-    phone: "+996 502223660",
+    phone: "+996 776005378",
     city: "Бишкек"
 };
 
@@ -40,7 +40,7 @@ console.log("Новое кол-во проектов:", developer.projectCount);
 console.log("Новые месяцы:", developer.monthsLearning);
 
 developer.status = "Учусь";
-developer.contacts["telegram"] = "@abdimanapova";
+developer.contacts["telegram"] = "@begimai";
 
 console.log(developer.status);
 console.log(developer.contacts.telegram);

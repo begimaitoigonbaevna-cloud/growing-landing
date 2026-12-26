@@ -417,7 +417,7 @@ renderSkills(developer.skills);
 renderServices(developer.services);
 
 // 11
-// 14 лаба — Задание 03
+// 14 лаба 3
 const themeBtn = document.querySelector(".theme-toggle");
 function Newtheme(dark) {
     if (!themeBtn) return;
@@ -542,7 +542,7 @@ if (nextReviewBtn) {
 
 renderSlide();
 
-// 14 лаба — Задание 9 и 10
+// 14 лаба — 9 и 10
 const reviewsSlider = document.querySelector("#review-card") || document.querySelector(".reviews-slider");
 let sliderIntervalId = null;
 
@@ -708,7 +708,7 @@ const hasKotlin = portfolioProjects.some((project) => project.technologies.inclu
 console.log("ЛР12 — Есть проект с React:", hasReact);
 console.log("ЛР12 — Есть проект с Kotlin:", hasKotlin);
 
-// 14 лаба — Задание 07 
+// 14 лаба — 7 
 let favorites = [];
 try {
     const parsedFavorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
@@ -729,7 +729,7 @@ function toggleFavorite(id) {
     updateProjects();
 }
 
-// 14 лаба — Задание 08 
+// 14 лаба 8 
 let onlyFavorites = false;
 const favFilterBtn = document.querySelector("#favorites-filter-btn");
 const favCountEl = document.querySelector("#favorites-count");
@@ -924,7 +924,7 @@ const labShowMoreBtn = document.getElementById("show-more");
 const lab13SearchInput = document.querySelector("#project-search");
 const Searchbtn = document.querySelector("#clear-search");
 
-// 14 лаба — Задание 04 
+// 14 лаба 4 
 let category = "all";
 let technology = "all";
 let sortBy = "default";
@@ -999,7 +999,7 @@ if (labSortSelect) {
     });
 }
 
-// 14 лаба — Задание 11 (Debounce для поиска, 300 мс)
+// 14 лаба 11
 function debounce(fn, delay = 300) {
     let timerId;
     return (...args) => {
@@ -1225,7 +1225,7 @@ if (lab13AgreementInput) {
     lab13AgreementInput.addEventListener("change", validAgree);
 }
 
-// 14 лаба — Задание 05 (Сохранение черновика сообщения)
+// 14 лаба 5
 if (lab13MessageInput) {
     lab13MessageInput.value = localStorage.getItem("draft") ?? "";
     updateLab13Counter();
@@ -1261,7 +1261,7 @@ document.querySelectorAll("#services-list .service-card").forEach((card, index) 
     card.appendChild(btn);
 });
 
-// 14 лаба — Задание 12 (Создание Promise)
+// 14 лаба 12 
 function sendForm(success = true) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -1271,11 +1271,7 @@ function sendForm(success = true) {
     });
 }
 
-// Проверка then / catch / finally (раскомментируйте при защите):
-// sendForm(true).then(console.log).catch((err) => console.log(err.message)).finally(() => console.log("Завершено"));
-// sendForm(false).then(console.log).catch((err) => console.log(err.message)).finally(() => console.log("Завершено"));
-
-// 14 лаба — Задание 14 (Состояния интерфейса: Loading, Success, Error)
+// 14 лаба 14 
 const statusEl = document.querySelector("#form-status");
 const spinnerEl = statusEl ? statusEl.querySelector(".spinner") : null;
 const statusTextEl = document.querySelector("#status-text");
@@ -1295,9 +1291,8 @@ function setState(type, message = "") {
     if (sendBtn) sendBtn.disabled = type === "loading";
 }
 
-// 14 лаба — Задание 13 (Асинхронная обработка формы: async/await, try/catch/finally)
+// 14 лаба 13
 let sending = false;
-
 if (FormP) {
     FormP.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -1339,7 +1334,7 @@ if (FormP) {
     });
 }
 
-// 14 лаба — Задание 06 
+// 14 лаба  6 
 const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 console.log("Загрузок в текущей вкладке (sessionStorage):", visits);
@@ -1350,7 +1345,7 @@ if (sessionVisitsEl) {
 }
 
 
-// 14 лаба — Задание 14 (переключаем is-hidden вместо hidden)
+// 14 лаба 14     
 function setState(type, message = "") {
     if (!statusEl) return;
     statusEl.classList.remove("loading", "success", "error", "is-hidden");
@@ -1363,3 +1358,5 @@ function setState(type, message = "") {
     }
     if (sendBtn) sendBtn.disabled = type === "loading";
 }
+
+//15

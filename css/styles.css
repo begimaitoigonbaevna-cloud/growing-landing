@@ -2503,3 +2503,58 @@ body.dark .favorite-btn.is-favorite {
   border-color: #ef4444;
   color: #ffffff;
 }
+
+
+
+
+
+
+
+
+
+/* Стиль кнопки «Избранное» как у таблеток .category */
+#favorites-filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gl-border, #dfd8fa);
+  background-color: var(--gl-surface-alt, #f0ecff);
+  color: var(--gl-text, #19162b);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+#favorites-filter-btn:hover {
+  border-color: var(--gl-accent, #6c47ff);
+  color: var(--gl-accent, #6c47ff);
+}
+
+#favorites-filter-btn.active,
+#favorites-filter-btn.is-selected,
+#favorites-filter-btn[aria-pressed="true"] {
+  background-color: var(--gl-accent, #6c47ff);
+  border-color: var(--gl-accent, #6c47ff);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px var(--gl-accent-soft, rgba(108, 71, 255, 0.14));
+  transform: translateY(-1px);
+}
+
+/* Тёмная тема */
+body.dark #favorites-filter-btn {
+  background-color: var(--gl-surface-alt, #25203d);
+  border-color: var(--gl-border, #322a50);
+  color: var(--gl-text, #f4f2ff);
+}
+
+body.dark #favorites-filter-btn.active,
+body.dark #favorites-filter-btn.is-selected,
+body.dark #favorites-filter-btn[aria-pressed="true"] {
+  background-color: var(--gl-accent, #8b6eff);
+  border-color: var(--gl-accent, #8b6eff);
+  color: #ffffff;
+}

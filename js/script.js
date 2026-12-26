@@ -1338,52 +1338,37 @@ if (sessionVisitsEl) {
     sessionVisitsEl.textContent = `Загрузок в этой вкладке: ${visits}`;
 }
 
-// 15 — загрузка данных из JSON без удаления старых массивов до проверки
-async function initLab15FromJson() {
-    try {
-        const [projectsRes, servicesRes, reviewsRes] = await Promise.all([
-            fetch("data/projects.json"),
-            fetch("data/services.json"),
-            fetch("data/reviews.json")
-        ]);
+// 15 — сеттеры для динамического рендеринга из main.js (без дублирования массивов)
+window.setProjects = function setProjects(nextProjects) {
+    if (!Array.isArray(nextProjects)) return;
+    portfolioProjects.length = 0;
+    portfolioProjects.push(...nextProjects);
+    currentLimit = 4;
+    updateProjects();
+};
 
-        if (!projectsRes.ok || !servicesRes.ok || !reviewsRes.ok) {
-            throw new Error("Не удалось загрузить один из JSON-файлов");
-        }
-
-        const [loadedProjects, loadedServices, loadedReviews] = await Promise.all([
-            projectsRes.json(),
-            servicesRes.json(),
-            reviewsRes.json()
-        ]);
-
-        if (Array.isArray(loadedServices) && loadedServices.length) {
-            developer.services = loadedServices;
-            renderServices(developer.services);
-            bindOrderServiceButtons();
-        }
-
-        if (Array.isArray(loadedReviews) && loadedReviews.length) {
-            reviews.length = 0;
-            reviews.push(...loadedReviews);
-            currentIndex = 0;
-            renderSlide();
-        }
-
-        if (Array.isArray(loadedProjects) && loadedProjects.length) {
-            portfolioProjects.length = 0;
-            portfolioProjects.push(...loadedProjects);
-            updateProjects();
-        }
-
-        console.log("Lab 15 JSON загружен:", {
-            projects: portfolioProjects.length,
-            services: developer.services.length,
-            reviews: reviews.length
-        });
-    } catch (error) {
-        console.error("Ошибка загрузки Lab 15 JSON:", error);
+window.setServices = function setServices(nextServices) {
+    if (!Array.isArray(nextServices)) return;
+    developer.services = nextServices;
+    renderServices(developer.services);
+    if (typeof bindOrderServiceButtons === "function") {
+        bindOrderServiceButtons();
     }
-}
+};
 
-initLab15FromJson();
+window.setReviews = function setReviews(nextReviews) {
+    if (!Array.isArray(nextReviews)) return;
+    reviews.length = 0;
+    reviews.push(...nextReviews);
+    currentIndex = 0;
+
+    if (typeof stopSlider === "function") {
+        stopSlider();
+    }
+
+    renderSlide();
+
+    if (reviews.length > 0 && typeof startSlider === "function") {
+        startSlider();
+    }
+};

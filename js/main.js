@@ -39,6 +39,16 @@ async function init() {
       services: services.length,
       reviews: reviews.length
     });
+
+    if (typeof window.setProjects === "function") {
+      window.setProjects(projects);
+    }
+    if (typeof window.setServices === "function") {
+      window.setServices(services);
+    }
+    if (typeof window.setReviews === "function") {
+      window.setReviews(reviews);
+    }
   } catch (error) {
     console.error("Ошибка параллельной загрузки:", error);
     showLoadError(

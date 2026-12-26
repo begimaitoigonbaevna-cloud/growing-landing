@@ -6,30 +6,16 @@ const developer = {
     projectCount: 1,
     monthsLearning: 3,
     isAvailable: true,
-    skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"]
+    skills: ["HTML", "CSS", "JavaScript", "Git", "Figma"],
+    contacts: {
+        email: "begimaitoigonbaevna@gmail.com",
+        phone: "+996 776005378",
+        city: "Бишкек"
+    }
 };
 
 console.log(developer.name);
 console.log(developer.position);
-
-console.log(typeof developer.name);
-console.log(typeof developer.age);
-console.log(typeof developer.projectCount);
-console.log(typeof developer.isAvailable);
-
-developer.contacts = {
-    email: "begimaitoigonbaevna@gmail.com",
-    phone: "+996 776005378",
-    city: "Бишкек"
-};
-
-console.log(developer.contacts.email);
-console.log(developer.contacts.phone);
-console.log(developer.contacts.city);
-
-console.log(developer["name"]);
-console.log(developer["contacts"]["city"]);
-
 console.log("Старая профессия:", developer.position);
 developer["position"] = "JavaScript Developer";
 developer["projectCount"] = developer["projectCount"] + 1;
@@ -686,7 +672,7 @@ const portfolioProjects = [
     }
 ];
 
-// 14 
+// 14
 const jsonProjects = JSON.stringify(portfolioProjects);
 const restoredProjects = JSON.parse(jsonProjects);
 
@@ -708,7 +694,7 @@ const hasKotlin = portfolioProjects.some((project) => project.technologies.inclu
 console.log("ЛР12 — Есть проект с React:", hasReact);
 console.log("ЛР12 — Есть проект с Kotlin:", hasKotlin);
 
-// 14 лаба — 7 
+// 14 лаба — 7
 let favorites = [];
 try {
     const parsedFavorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
@@ -729,7 +715,7 @@ function toggleFavorite(id) {
     updateProjects();
 }
 
-// 14 лаба 8 
+// 14 лаба 8
 let onlyFavorites = false;
 const favFilterBtn = document.querySelector("#favorites-filter-btn");
 const favCountEl = document.querySelector("#favorites-count");
@@ -924,7 +910,7 @@ const labShowMoreBtn = document.getElementById("show-more");
 const lab13SearchInput = document.querySelector("#project-search");
 const Searchbtn = document.querySelector("#clear-search");
 
-// 14 лаба 4 
+// 14 лаба 4
 let category = "all";
 let technology = "all";
 let sortBy = "default";
@@ -1236,32 +1222,37 @@ if (lab13MessageInput) {
 }
 
 const serviceSOM = ["landing", "layout", "interactive", "webapp"];
-document.querySelectorAll("#services-list .service-card").forEach((card, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "button button-outline order-service-btn";
-    btn.dataset.service = serviceSOM[index] || "landing";
-    btn.textContent = "Заказать";
+function bindOrderServiceButtons() {
+    document.querySelectorAll("#services-list .service-card").forEach((card, index) => {
+        if (card.querySelector(".order-service-btn")) return;
 
-    btn.addEventListener("click", () => {
-        if (lab13ServiceSelect) {
-            lab13ServiceSelect.value = btn.dataset.service;
-            const optText = lab13ServiceSelect.options[lab13ServiceSelect.selectedIndex]?.text || "";
-            if (lab13MessageInput) {
-                lab13MessageInput.value = `Здравствуйте! Хочу заказать: ${optText}.`;
-                localStorage.setItem("draft", lab13MessageInput.value);
-                updateLab13Counter();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "button button-outline order-service-btn";
+        btn.dataset.service = serviceSOM[index] || "landing";
+        btn.textContent = "Заказать";
+
+        btn.addEventListener("click", () => {
+            if (lab13ServiceSelect) {
+                lab13ServiceSelect.value = btn.dataset.service;
+                const optText = lab13ServiceSelect.options[lab13ServiceSelect.selectedIndex]?.text || "";
+                if (lab13MessageInput) {
+                    lab13MessageInput.value = `Здравствуйте! Хочу заказать: ${optText}.`;
+                    localStorage.setItem("draft", lab13MessageInput.value);
+                    updateLab13Counter();
+                }
+                validateService();
             }
-            validateService();
-        }
-        if (FormP) FormP.scrollIntoView({ behavior: "smooth" });
-        if (Nameinput) Nameinput.focus({ preventScroll: true });
+            if (FormP) FormP.scrollIntoView({ behavior: "smooth" });
+            if (Nameinput) Nameinput.focus({ preventScroll: true });
+        });
+
+        card.appendChild(btn);
     });
+}
+bindOrderServiceButtons();
 
-    card.appendChild(btn);
-});
-
-// 14 лаба 12 
+// 14 лаба 12
 function sendForm(success = true) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -1271,7 +1262,7 @@ function sendForm(success = true) {
     });
 }
 
-// 14 лаба 14 
+// 14 лаба 14
 const statusEl = document.querySelector("#form-status");
 const spinnerEl = statusEl ? statusEl.querySelector(".spinner") : null;
 const statusTextEl = document.querySelector("#status-text");
@@ -1279,10 +1270,13 @@ const sendBtn = document.querySelector("#send-btn") || document.querySelector(".
 
 function setState(type, message = "") {
     if (!statusEl) return;
-    statusEl.classList.remove("loading", "success", "error");
+    statusEl.classList.remove("loading", "success", "error", "is-hidden");
     statusEl.classList.add(type);
     statusEl.hidden = false;
-    if (spinnerEl) spinnerEl.hidden = type !== "loading";
+    if (spinnerEl) {
+        spinnerEl.hidden = type !== "loading";
+        spinnerEl.classList.toggle("is-hidden", type !== "loading");
+    }
     if (statusTextEl) {
         statusTextEl.textContent = message;
     } else {
@@ -1334,7 +1328,7 @@ if (FormP) {
     });
 }
 
-// 14 лаба  6 
+// 14 лаба 6
 const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 console.log("Загрузок в текущей вкладке (sessionStorage):", visits);
@@ -1344,19 +1338,52 @@ if (sessionVisitsEl) {
     sessionVisitsEl.textContent = `Загрузок в этой вкладке: ${visits}`;
 }
 
+// 15 — загрузка данных из JSON без удаления старых массивов до проверки
+async function initLab15FromJson() {
+    try {
+        const [projectsRes, servicesRes, reviewsRes] = await Promise.all([
+            fetch("data/projects.json"),
+            fetch("data/services.json"),
+            fetch("data/reviews.json")
+        ]);
 
-// 14 лаба 14     
-function setState(type, message = "") {
-    if (!statusEl) return;
-    statusEl.classList.remove("loading", "success", "error", "is-hidden");
-    statusEl.classList.add(type);
-    if (spinnerEl) spinnerEl.classList.toggle("is-hidden", type !== "loading");
-    if (statusTextEl) {
-        statusTextEl.textContent = message;
-    } else {
-        statusEl.textContent = message;
+        if (!projectsRes.ok || !servicesRes.ok || !reviewsRes.ok) {
+            throw new Error("Не удалось загрузить один из JSON-файлов");
+        }
+
+        const [loadedProjects, loadedServices, loadedReviews] = await Promise.all([
+            projectsRes.json(),
+            servicesRes.json(),
+            reviewsRes.json()
+        ]);
+
+        if (Array.isArray(loadedServices) && loadedServices.length) {
+            developer.services = loadedServices;
+            renderServices(developer.services);
+            bindOrderServiceButtons();
+        }
+
+        if (Array.isArray(loadedReviews) && loadedReviews.length) {
+            reviews.length = 0;
+            reviews.push(...loadedReviews);
+            currentIndex = 0;
+            renderSlide();
+        }
+
+        if (Array.isArray(loadedProjects) && loadedProjects.length) {
+            portfolioProjects.length = 0;
+            portfolioProjects.push(...loadedProjects);
+            updateProjects();
+        }
+
+        console.log("Lab 15 JSON загружен:", {
+            projects: portfolioProjects.length,
+            services: developer.services.length,
+            reviews: reviews.length
+        });
+    } catch (error) {
+        console.error("Ошибка загрузки Lab 15 JSON:", error);
     }
-    if (sendBtn) sendBtn.disabled = type === "loading";
 }
 
-//15
+initLab15FromJson();

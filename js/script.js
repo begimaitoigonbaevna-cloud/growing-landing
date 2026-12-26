@@ -18,7 +18,7 @@ console.log(typeof developer.projectCount);
 console.log(typeof developer.isAvailable);
 
 developer.contacts = {
-    email: "asemaabdiamanpova8@gmail.com",
+    email: "begimaitoigonbaevna@gmail.com",
     phone: "+996 776005378",
     city: "Бишкек"
 };
